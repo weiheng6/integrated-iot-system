@@ -1,0 +1,46 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: iot-system
+  config:
+    import: optional:nacos:${spring.application.name}.yaml
+  cloud:
+    nacos:
+      config:
+        server-addr: ${NACOS_SERVER}
+        namespace: ${NACOS_NAMESPACE}
+        group: ${NACOS_GROUP}
+        file-extension: yaml
+        prefix: ${spring.application.name}
+        shared-configs:
+          - data-id: common-config.yaml
+            group: ${NACOS_GROUP}
+          - data-id: common-mysql-test1.yaml
+            group: ${NACOS_GROUP}
+          - data-id: common-mybatis.yaml
+            group: ${NACOS_GROUP}
+          - data-id: common-redis-test1.yaml
+            group: ${NACOS_GROUP}
+          - data-id: common-rabbitmq-test1.yaml
+            group: ${NACOS_GROUP}
+      discovery:
+        server-addr: ${NACOS_SERVER}
+        namespace: ${NACOS_NAMESPACE}
+        group: ${NACOS_GROUP}
+# Akka配置
+akka:
+  actor:
+    provider: cluster
+  cluster:
+    seed-nodes:
+      - "akka://iot-system@127.0.0.1:2551"
+      - "akka://iot-system@127.0.0.1:2552"
+    roles: [iot-node]
+  remote:
+    netty-tcp:
+      hostname: 127.0.0.1
+      port: 2551
+  management:
+    http:
+      port: 8558

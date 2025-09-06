@@ -1,0 +1,71 @@
+spring:
+  datasource:
+    mysql:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://ceshi01:33311/iot_mysql?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+      username: root
+      password: Caipos010
+      # 添加Hikari参数
+      hikari:
+        maximum-pool-size: 10
+        minimum-idle: 5
+        idle-timeout: 300000
+    tdengine:
+      driver-class-name: com.taosdata.jdbc.TSDBDriver
+      url: jdbc:TAOS-RS://ceshi01:6041
+      username: root
+      password: taosdata  # 注意这里补充了TDengine的密码
+      # 添加Hikari参数
+      hikari:
+        maximum-pool-size: 5
+        minimum-idle: 2
+      #jdbc:TAOS://localhost:6030/iot_tdengine?user=root&password=taosdata
+  data:
+    redis:
+      host: ceshi01
+      port: 36384
+      password: Caipos010
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+  rabbitmq:
+    host: ceshi01
+    port: 35677
+    username: kebai
+    password: Caipos010
+    virtual-host: /caipos_mqtt
+    listener:
+      simple:
+        concurrency: 5
+        max-concurrency: 10
+        prefetch: 10
+
+
+emqx:
+  host: tcp://ceshi01:1883
+  username: admin
+  password: public
+  clientId: iot-system-${random.value}
+  keepAliveInterval: 60
+  connectionTimeout: 30
+
+# 设备离线检测时间(秒)
+device:
+  offline-threshold: 300
+
+# WebSocket配置
+websocket:
+  endpoint: /ws/iot
+
+# MyBatis配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.caipos.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
